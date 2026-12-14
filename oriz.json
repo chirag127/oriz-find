@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oriz.in/oriz.schema.json",
+  "name": "Find",
+  "path": "/find/",
+  "category": "find",
+  "description": "Category repo for ORIZ find tools. Coming soon.",
+  "status": "live",
+  "icon": "folder",
+  "items": [
+    {
+      "name": ".gitkeep",
+      "path": "/find/.gitkeep/",
+      "status": "planned"
+    }
+  ]
+}
