@@ -1,0 +1,43 @@
+---
+import '../../styles/globals.css';
+import BaseLayout from '@chirag127/oriz-shell/BaseLayout.astro';
+import Footer from '@chirag127/oriz-shell/Footer.astro';
+import Header from '@chirag127/oriz-shell/Header.astro';
+import data from '../../data/vet-helplines.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const nav = [
+  { href: base, label: 'Find' },
+  { href: '/', label: 'Oriz home' },
+];
+---
+
+<BaseLayout title="Vet helplines for livestock" description="Official helpline numbers for animal and livestock health in India, each with its source and date." siteName="Oriz Find" siteUrl="https://oriz.in">
+  <Fragment slot="head">
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+  </Fragment>
+  <Header slot="header" name="Oriz Find" section="Find" homeHref={base} nav={nav} navLabel="Find" allLabel="Find home" />
+  <section class="mx-auto w-full max-w-3xl px-4 py-10">
+    <h1 class="text-3xl font-semibold">Vet helplines for livestock</h1>
+    <p class="mt-4 text-lg text-muted-foreground">Helpline numbers from official Government of India pages. Data as of {data.as_of}.</p>
+    <p class="mt-4 rounded-lg border p-4 text-base" role="note"><strong>Not veterinary advice.</strong> This page only lists numbers. It does not diagnose or treat any animal. In an emergency, call a registered veterinarian or your nearest government veterinary hospital.</p>
+    <ul class="mt-6 grid gap-4">
+      {data.helplines.map((h) => (
+        <li class="rounded-lg border p-4">
+          <h2 class="text-xl font-semibold">{h.name}</h2>
+          <p class="mt-2 text-2xl font-bold"><a class="underline underline-offset-4" href={`tel:${h.number.replace(/-/g, '')}`}>{h.number}</a>{h.toll_free ? <span class="ml-2 text-base font-normal text-muted-foreground">toll free</span> : null}</p>
+          <p class="mt-3">{h.what}</p>
+          <dl class="mt-3 grid gap-1 text-base">
+            <div><dt class="inline font-medium">Run by: </dt><dd class="inline">{h.run_by}</dd></div>
+            <div><dt class="inline font-medium">Hours: </dt><dd class="inline">{h.hours ?? 'not stated by the source'}</dd></div>
+            <div><dt class="inline font-medium">Charge: </dt><dd class="inline">{h.charge ?? 'not stated by the source'}</dd></div>
+            <div><dt class="inline font-medium">Coverage: </dt><dd class="inline">{h.coverage ?? 'not stated by the source'}</dd></div>
+          </dl>
+          <p class="mt-3 text-sm">Source: <a class="underline underline-offset-4" href={h.source_url} rel="noopener noreferrer" target="_blank">{h.source_name}<span class="sr-only"> (opens in a new tab)</span></a>. Read on {h.as_of}.</p>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-6 text-base">Numbers change. Confirm on the official site before you rely on one.</p>
+  </section>
+  <Footer slot="footer" name="Oriz Find" blurb="Free tools that run in your browser." links={nav} sectionTitle="Find" />
+</BaseLayout>

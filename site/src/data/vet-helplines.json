@@ -1,0 +1,34 @@
+{
+  "as_of": "2026-12-17",
+  "note": "Each entry was read from the official page or document in source_url on the as_of date. A null value means the source does not state it. Nothing is guessed.",
+  "helplines": [
+    {
+      "id": "1962-mvu",
+      "name": "1962 toll-free livestock helpline (Mobile Veterinary Units)",
+      "number": "1962",
+      "toll_free": true,
+      "what": "A farmer calls 1962. A State or UT call centre takes the call, decides how urgent the case is, and sends a Mobile Veterinary Unit to the farmer's doorstep for emergency treatment of the animal. The call centre also arranges follow-up treatment with local veterinary services.",
+      "run_by": "State and Union Territory governments, under the Livestock Health and Disease Control Programme of the Department of Animal Husbandry and Dairying",
+      "hours": null,
+      "charge": null,
+      "coverage": "Run by each State or UT. The guideline asks each State or UT to report whether the 1962 line and call centre are working, so it may not work in every State.",
+      "source_url": "https://www.dahd.gov.in/static/uploads/2026/10/d24462e1bc73fc0b7a13d3a9349f030a.pdf",
+      "source_name": "Operational Guidelines of the Livestock Health and Disease Control Programme, section 3.3 (dahd.gov.in)",
+      "as_of": "2026-12-17"
+    },
+    {
+      "id": "kisan-call-centre",
+      "name": "Kisan Call Centre",
+      "number": "1800-180-1551",
+      "toll_free": true,
+      "what": "The Department of Agriculture and Farmers Welfare website gives this toll-free number for farmers. The page read does not say whether it answers animal health questions.",
+      "run_by": "Department of Agriculture and Farmers Welfare",
+      "hours": null,
+      "charge": null,
+      "coverage": null,
+      "source_url": "https://agriwelfare.gov.in/",
+      "source_name": "agriwelfare.gov.in (Department of Agriculture and Farmers Welfare)",
+      "as_of": "2026-12-17"
+    }
+  ]
+}
