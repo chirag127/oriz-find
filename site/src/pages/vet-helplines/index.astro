@@ -1,23 +1,15 @@
 ---
 import '../../styles/globals.css';
-import BaseLayout from '@chirag127/oriz-shell/BaseLayout.astro';
-import Footer from '@chirag127/oriz-shell/Footer.astro';
-import Header from '@chirag127/oriz-shell/Header.astro';
+import PageFrame from '@chirag127/oriz-shell/PageFrame.astro';
 import data from '../../data/vet-helplines.json';
-
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const nav = [
-  { href: base, label: 'Find' },
-  { href: '/', label: 'Oriz home' },
-];
+import { base, footer, header, sidebar } from '../../lib/shell';
 ---
 
-<BaseLayout title="Vet helplines for livestock" description="Official helpline numbers for animal and livestock health in India, each with its source and date." siteName="Oriz Find" siteUrl="https://oriz.in">
+<PageFrame title="Vet helplines for livestock" description="Official helpline numbers for animal and livestock health in India, each with its source and date." siteName="Oriz Find" siteUrl="https://oriz.in" header={header} sidebar={sidebar} footer={footer}>
   <Fragment slot="head">
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
   </Fragment>
-  <Header slot="header" name="Oriz Find" section="Find" homeHref={base} nav={nav} navLabel="Find" allLabel="Find home" />
-  <section class="mx-auto w-full max-w-3xl px-4 py-10">
+  <div class="max-w-3xl">
     <h1 class="text-3xl font-semibold">Vet helplines for livestock</h1>
     <p class="mt-4 text-lg text-muted-foreground">Helpline numbers from official Government of India pages. Data as of {data.as_of}.</p>
     <p class="mt-4 rounded-lg border p-4 text-base" role="note"><strong>Not veterinary advice.</strong> This page only lists numbers. It does not diagnose or treat any animal. In an emergency, call a registered veterinarian or your nearest government veterinary hospital.</p>
@@ -38,6 +30,5 @@ const nav = [
       ))}
     </ul>
     <p class="mt-6 text-base">Numbers change. Confirm on the official site before you rely on one.</p>
-  </section>
-  <Footer slot="footer" name="Oriz Find" blurb="Free tools that run in your browser." links={nav} sectionTitle="Find" />
-</BaseLayout>
+  </div>
+</PageFrame>

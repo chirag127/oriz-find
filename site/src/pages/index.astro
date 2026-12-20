@@ -1,31 +1,33 @@
 ---
 import '../styles/globals.css';
-import BaseLayout from '@chirag127/oriz-shell/BaseLayout.astro';
-import Footer from '@chirag127/oriz-shell/Footer.astro';
-import Header from '@chirag127/oriz-shell/Header.astro';
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro';
+import PageFrame from '@chirag127/oriz-shell/PageFrame.astro';
+import { PhoneIcon } from 'lucide-react';
+import { base, footer, header, sidebar } from '../lib/shell';
 
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const nav = [
-  { href: base, label: 'Find' },
-  { href: '/', label: 'Oriz home' },
+const cards = [
+  {
+    title: 'Vet helplines',
+    href: `${base}vet-helplines/`,
+    description: 'Official numbers for animal and livestock health, such as 1962.',
+    icon: PhoneIcon,
+    arrow: true,
+  },
 ];
 ---
 
-<BaseLayout title="Oriz Find: search and directories" description="Ways to find the right page, form or place quickly. Coming soon." siteName="Oriz Find" siteUrl="https://oriz.in">
+<PageFrame title="Oriz Find: search and directories" description="Ways to find the right page, form or place quickly." siteName="Oriz Find" siteUrl="https://oriz.in" header={header} sidebar={sidebar} footer={footer}>
   <Fragment slot="head">
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
   </Fragment>
-  <Header slot="header" name="Oriz Find" section="Find" homeHref={base} nav={nav} navLabel="Find" allLabel="Find home" />
-  <section class="mx-auto max-w-3xl py-10">
-    <h1 class="text-3xl font-semibold">Find</h1>
-    <p class="mt-4 text-lg text-muted-foreground">Search and directories. Ways to find the right page, form or place quickly.</p>
-    <h2 class="mt-8 text-xl font-semibold" id="vet-helplines">Vet helplines</h2>
-    <p class="mt-3">Official numbers for animal and livestock health, such as 1962. <a class="underline underline-offset-4" href={`${base}vet-helplines/`}>See the vet helplines</a>. Not veterinary advice.</p>
-    <h2 class="mt-8 text-xl font-semibold">Coming soon</h2>
-    <ul class="mt-3 list-disc space-y-1 pl-6">
-      <li>Directories of official portals</li>
-      <li>Search tips for forms and rules</li>
-    </ul>
-  </section>
-  <Footer slot="footer" name="Oriz Find" blurb="Free tools that run in your browser." links={nav} sectionTitle="Find" />
-</BaseLayout>
+  <h1 class="text-3xl font-semibold">Find</h1>
+  <p class="mt-4 text-lg text-muted-foreground">Search and directories. Ways to find the right page, form or place quickly.</p>
+  <h2 class="mt-8 mb-4 text-xl font-semibold" id="vet-helplines">Vet helplines</h2>
+  <CardGrid items={cards} label="Find pages" />
+  <p class="mt-3 text-sm text-muted-foreground">Not veterinary advice.</p>
+  <h2 class="mt-8 text-xl font-semibold">Coming soon</h2>
+  <ul class="mt-3 list-disc space-y-1 pl-6">
+    <li>Directories of official portals</li>
+    <li>Search tips for forms and rules</li>
+  </ul>
+</PageFrame>
