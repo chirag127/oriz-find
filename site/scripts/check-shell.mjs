@@ -37,9 +37,8 @@ for (const page of pages) {
   expect(!/sticky/.test(header ?? ''), `${page}: header is sticky`);
   expect(/<nav aria-label="Sidebar"/.test(html), `${page}: no kit sidebar`);
   expect(html.includes('data-oriz-frame-grid'), `${page}: not on PageFrame`);
-  expect(footer.includes('AGPL-3.0-or-later'), `${page}: footer lacks AGPL-3.0-or-later`);
+  expect(footer.includes('MIT'), `${page}: footer lacks MIT`);
   expect(/href="\/legal\/cookies\/"[^>]*>Cookies</.test(footer), `${page}: footer lacks Cookies link`);
-  expect(!/\bMIT\b/.test(html), `${page}: MIT wording`);
   expect(!/Cookie policy/i.test(html), `${page}: old "Cookie policy" label`);
 }
 

@@ -9,26 +9,26 @@ import { base, footer, header, sidebar } from '../../lib/shell';
   <Fragment slot="head">
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
   </Fragment>
-  <div class="max-w-3xl">
-    <h1 class="text-3xl font-semibold">Vet helplines for livestock</h1>
-    <p class="mt-4 text-lg text-muted-foreground">Helpline numbers from official Government of India pages. Data as of {data.as_of}.</p>
-    <p class="mt-4 rounded-lg border p-4 text-base" role="note"><strong>Not veterinary advice.</strong> This page only lists numbers. It does not diagnose or treat any animal. In an emergency, call a registered veterinarian or your nearest government veterinary hospital.</p>
+  <div class="oriz-reading max-w-3xl">
+    <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Vet helplines for livestock</h1>
+    <p class="mt-4 text-muted-foreground">Helpline numbers from official Government of India pages. Data as of {data.as_of}.</p>
+    <p class="mt-4 rounded-xl border bg-muted/50 p-4 text-base leading-relaxed" role="note"><strong>Not veterinary advice.</strong> This page only lists numbers. It does not diagnose or treat any animal. In an emergency, call a registered veterinarian or your nearest government veterinary hospital.</p>
     <ul class="mt-6 grid gap-4">
       {data.helplines.map((h) => (
-        <li class="rounded-lg border p-4">
+        <li class="min-w-0 rounded-xl border bg-card p-4 text-card-foreground sm:p-6">
           <h2 class="text-xl font-semibold">{h.name}</h2>
-          <p class="mt-2 text-2xl font-bold"><a class="underline underline-offset-4" href={`tel:${h.number.replace(/-/g, '')}`}>{h.number}</a>{h.toll_free ? <span class="ml-2 text-base font-normal text-muted-foreground">toll free</span> : null}</p>
+          <p class="mt-2 flex flex-wrap items-center gap-x-2 text-2xl font-bold"><a class="inline-flex min-h-11 items-center rounded-md underline underline-offset-4 hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring" href={`tel:${h.number.replace(/-/g, '')}`}>{h.number}</a>{h.toll_free ? <span class="text-base font-normal text-muted-foreground">toll free</span> : null}</p>
           <p class="mt-3">{h.what}</p>
-          <dl class="mt-3 grid gap-1 text-base">
+          <dl class="mt-3 grid gap-2 text-base leading-relaxed">
             <div><dt class="inline font-medium">Run by: </dt><dd class="inline">{h.run_by}</dd></div>
             <div><dt class="inline font-medium">Hours: </dt><dd class="inline">{h.hours ?? 'not stated by the source'}</dd></div>
             <div><dt class="inline font-medium">Charge: </dt><dd class="inline">{h.charge ?? 'not stated by the source'}</dd></div>
             <div><dt class="inline font-medium">Coverage: </dt><dd class="inline">{h.coverage ?? 'not stated by the source'}</dd></div>
           </dl>
-          <p class="mt-3 text-sm">Source: <a class="underline underline-offset-4" href={h.source_url} rel="noopener noreferrer" target="_blank">{h.source_name}<span class="sr-only"> (opens in a new tab)</span></a>. Read on {h.as_of}.</p>
+          <p class="mt-3 text-sm leading-relaxed">Source: <a class="rounded-md underline underline-offset-4 hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring" href={h.source_url} rel="noopener noreferrer" target="_blank">{h.source_name}<span class="sr-only"> (opens in a new tab)</span></a>. Read on {h.as_of}.</p>
         </li>
       ))}
     </ul>
-    <p class="mt-6 text-base">Numbers change. Confirm on the official site before you rely on one.</p>
+    <p class="mt-6">Numbers change. Confirm on the official site before you rely on one.</p>
   </div>
 </PageFrame>

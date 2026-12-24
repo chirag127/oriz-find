@@ -2,12 +2,12 @@
 okf_version: "0.3"
 title: "oriz-find knowledge"
 description: "Repository scope, commands, and navigation for oriz-find within the ORIZ site family."
-license: AGPL-3.0-or-later
+license: MIT
 ---
 
 # oriz-find knowledge
 
-Category repo for ORIZ find tools. Coming soon.
+Category repo for ORIZ find tools, with a Find home page and a sourced livestock helpline directory in the local Astro site.
 
 ## Scope and ownership
 
